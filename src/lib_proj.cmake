@@ -378,7 +378,7 @@ set(ALL_LIBPROJ_SOURCES
   ${SRC_LIBPROJ_ISO19111}
   ${SRC_PROJAPPS_LIBS}
 )
-set(ALL_LIBPROJ_HEADERS 
+set(ALL_LIBPROJ_HEADERS
   ${HEADERS_LIBPROJ}
   ${HEADERS_PROJAPPS_LIBS}
 )
@@ -591,6 +591,7 @@ target_link_libraries (proj
   PRIVATE
     shell32.lib
     ole32.lib
+    pathcch.lib
 )
 endif()
 if(UNIX)
