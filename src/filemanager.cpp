@@ -60,9 +60,11 @@
 #else
 #define UWP 0
 #endif
+// clang-format off
 #include <shlobj.h>
 #include <windows.h>
 #include <pathcch.h>
+// clang-format on
 #else
 #ifdef HAVE_LIBDL
 #include <dlfcn.h>
@@ -1418,12 +1420,13 @@ static std::string pj_get_relative_share_proj_internal_no_check() {
 
     std::wstring wout;
 
-    again:
+again:
     wout.resize(path_size);
     DWORD result = GetModuleFileNameW(hm, &wout[0], path_size - 1);
     if (result == 0)
         return std::string();
-    else if (result == path_size - 1) {  // May not have enough space -- allocate larger.
+    else if (result ==
+             path_size - 1) { // May not have enough space -- allocate larger.
         path_size = path_size * 2;
         goto again;
     }
@@ -1436,8 +1439,7 @@ static std::string pj_get_relative_share_proj_internal_no_check() {
     return NS_PROJ::WStringToUTF8(wout) + "/../share/proj";
 }
 
-
-#elif defined(HAVE_LIBDL)  // Linux and friends
+#elif defined(HAVE_LIBDL) // Linux and friends
 static std::string pj_get_relative_share_proj_internal_no_check() {
     Dl_info info;
     // Testing shows dladdr to return the executable image on both OSX and Linux

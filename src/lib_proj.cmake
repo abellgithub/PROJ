@@ -587,11 +587,14 @@ set(PROJ_LIBRARIES proj)
 # hack, required for test/unit
 set(PROJ_LIBRARIES ${PROJ_LIBRARIES} PARENT_SCOPE)
 if(WIN32)
+if(NOT MINGW)
+    set(PATHCCH_LIB pathcch.lib)
+endif()
 target_link_libraries (proj
   PRIVATE
     shell32.lib
     ole32.lib
-    pathcch.lib
+    ${PATHCCH_LIB}
 )
 endif()
 if(UNIX)
