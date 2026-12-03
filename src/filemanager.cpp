@@ -60,11 +60,8 @@
 #else
 #define UWP 0
 #endif
-// clang-format off
 #include <shlobj.h>
 #include <windows.h>
-#include <pathcch.h>
-// clang-format on
 #else
 #ifdef HAVE_LIBDL
 #include <dlfcn.h>
@@ -1435,8 +1432,22 @@ again:
     // Extract directory
     PathCchRemoveFileSpec(wout.data(), wout.size() + 1);
 
-    // Append /../share/proj to directory.
-    return NS_PROJ::WStringToUTF8(wout) + "/../share/proj";
+    std::string out = NS_PROJ::WStringToUTF8(wout);
+
+    // Replace backslashes with slashes for consistency
+    std::replace(out.begin(), out.end(), '\\', '/');
+
+    // Find the directory portion of the path. There should always be a
+    // filename, so we don't need to worry about things like /foo/bar/..
+    std::size_t pos = out.find_last_of('/');
+    if (pos == std::string::npos)
+        out = ".";
+    else if (pos == 0)
+        out = "/";
+    else
+        out = out.substr(0, pos);
+
+    return out + "/../share/proj;
 }
 
 #elif defined(HAVE_LIBDL) // Linux and friends
