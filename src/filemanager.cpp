@@ -1444,7 +1444,7 @@ again:
     else
         out = out.substr(0, pos);
 
-    return out + "/../share/proj;
+    return out + "/../share/proj";
 }
 
 #elif defined(HAVE_LIBDL) // Linux and friends
