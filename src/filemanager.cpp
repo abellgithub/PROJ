@@ -1429,9 +1429,6 @@ again:
     }
     wout.resize(wcslen(wout.c_str()));
 
-    // Extract directory
-    PathCchRemoveFileSpec(wout.data(), wout.size() + 1);
-
     std::string out = NS_PROJ::WStringToUTF8(wout);
 
     // Replace backslashes with slashes for consistency
